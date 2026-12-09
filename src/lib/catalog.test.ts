@@ -39,8 +39,8 @@ describe('keyMatchesQuery', () => {
 describe('parseCatalog', () => {
   it('preserves /playsound event ids verbatim', () => {
     const { sounds, version } = parseCatalog({
-      version: '26.3',
-      generatedAt: '2026-10-08T00:00:00.000Z',
+      version: '26.4',
+      generatedAt: '2026-12-09T00:00:00.000Z',
       sounds: {
         'item.bucket.fill_sulfur_cube': [{ hash: 'aa', size: 1 }],
         'item.trident.riptide_1': [{ hash: 'bb', size: 2 }],
@@ -48,7 +48,7 @@ describe('parseCatalog', () => {
         'music_disc.11': [{ hash: 'dd', size: 4 }],
       },
     })
-    expect(version).toBe('26.3')
+    expect(version).toBe('26.4')
     expect(Object.keys(sounds).sort()).toEqual([
       'item.bucket.fill_sulfur_cube',
       'item.trident.riptide_1',
@@ -67,7 +67,7 @@ describe('parseCatalog', () => {
 
   it('drops entries without playable variants', () => {
     const { sounds } = parseCatalog({
-      version: '26.3',
+      version: '26.4',
       sounds: {
         'entity.item.pickup': [{ hash: 'aa', size: 1 }],
         'silent.event': [],
